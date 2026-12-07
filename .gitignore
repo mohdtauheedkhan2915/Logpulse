@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and local runtime data
+*.log
+logs/
+data/
+
+# Private local agent/learning instructions
+AGENTS.md
+
+# macOS and editor files
+.DS_Store
+.vscode/
+.idea/
