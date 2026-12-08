@@ -2,44 +2,46 @@
 
 ## Summary
 
-- **Completed Milestones:** Milestone 1 — Environment Setup & Git Initialization (Foundations review in progress)
-- **Current Milestone:** Milestone 1 → Milestone 2 (Data Engineering Foundations & Clickstream Event Schema)
-- **Current Task:** Configure local Git author identity and create the initial `chore: initialize LogPulse` commit.
-- **Git Commit References:** `chore: initialize LogPulse` (initial commit on `main`)
+- **Completed Milestones:** Milestone 1 — Data Engineering Foundations & Environment Setup
+- **Current Milestone:** Milestone 2 — Synthetic Event Generator (Step 2.1 Complete)
+- **Current Task:** Defined and tested the `ClickstreamEvent` schema (`ingestion/schemas/clickstream_event.py`).
+- **Git Commit References:**
+  - `4e7416c` — `chore: initialize LogPulse` (pushed to `origin/main`)
 
 ---
 
 ## Technologies Introduced So Far
 
 - **Python 3.12 & `venv`:** Isolated local Python development environment.
-- **Git:** Local version control initialized on branch `main`.
+- **Git & GitHub:** Version control on branch `main` synced with `origin`.
+- **`pytest` (`9.2.0`):** Automated unit testing framework.
 
 ---
 
 ## Files Created or Modified
 
-- `.gitignore` — Excludes `.venv/`, `.env`, Python caches, logs, local data files, and private local files from Git.
-- `.env.example` — Template for non-secret local environment configuration.
-- `README.md` — Initial project overview, planned architecture, and setup guide.
-- `docs/PROJECT_PROGRESS.md` — Milestone and learning progress tracker.
+- `requirements-dev.txt` — Pins `pytest==9.2.0` for automated testing.
+- `ingestion/__init__.py` — Initializes the ingestion package.
+- `ingestion/schemas/__init__.py` — Exposes schema classes and exceptions.
+- `ingestion/schemas/clickstream_event.py` — `ClickstreamEvent` dataclass, `EventType` enum, `EventValidationError`, and validation/serialization logic.
+- `tests/test_clickstream_event.py` — 30 unit tests covering valid, invalid, and edge-case events.
+- `README.md` — Updated setup, structure, and testing instructions.
 
 ---
 
 ## Tests Executed and Results
 
-- Verified Python `venv` creation capability (no application tests yet; application code starts in Milestone 2).
+- `.venv/bin/python -m pytest -v` → **30 passed in 0.02s** (`tests/test_clickstream_event.py`).
 
 ---
 
 ## Known Problems / Pending Setup
 
-- Git author identity (`user.name` and `user.email`) is configured locally inside `LogPulse` (global `~/.gitconfig` is not yet configured).
-- GitHub remote (`origin`) is not connected yet.
 - PostgreSQL and Docker / Docker Compose are not installed yet (intentionally deferred until their respective milestones).
 
 ---
 
 ## Next Action
 
-1. Connect your GitHub `LogPulse` repository and push `main` after approval.
-2. Complete the Milestone 1 Data Engineering Foundations check-in and start Milestone 2 (Clickstream Event Schema & Synthetic Event Generator).
+1. Review Step 2.1 code and understanding check, then approve committing `feat: define clickstream event schema`.
+2. Proceed to Milestone 2 — Step 2.2 (Configurable Synthetic Event Generator).

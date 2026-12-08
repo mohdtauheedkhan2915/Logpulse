@@ -2,7 +2,7 @@
 
 LogPulse is an incremental Data Engineering portfolio project that simulates how modern data platforms collect, validate, stream, store, process, and analyze e-commerce clickstream events.
 
-> **Current Status:** Milestone 1 — Environment & Git initialization complete; preparing Milestone 2 (Clickstream Event Schema & Synthetic Event Generator).
+> **Current Status:** Milestone 2 (Step 2.1) — Clickstream event schema and unit tests implemented.
 
 ---
 
@@ -61,7 +61,11 @@ Raw Event Archive               Apache Spark Structured Streaming
    /opt/homebrew/bin/python3.12 -m venv .venv
    source .venv/bin/activate
    ```
-3. Copy the example environment file (when needed):
+3. Install development/test dependencies:
+   ```bash
+   pip install -r requirements-dev.txt
+   ```
+4. Copy the example environment file (when needed):
    ```bash
    cp .env.example .env
    ```
@@ -76,16 +80,28 @@ Folders are created progressively as each milestone's functionality is introduce
 LogPulse/
 ├── docs/
 │   └── PROJECT_PROGRESS.md
+├── ingestion/
+│   ├── __init__.py
+│   └── schemas/
+│       ├── __init__.py
+│       └── clickstream_event.py
+├── tests/
+│   └── test_clickstream_event.py
 ├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements-dev.txt
 ```
 
 ---
 
 ## Testing Instructions
 
-Unit and integration tests will be added starting with our first Python features in Milestone 2 and documented here as test suites are introduced.
+Run the unit test suite from the project root:
+
+```bash
+.venv/bin/python -m pytest -v
+```
 
 ---
 
